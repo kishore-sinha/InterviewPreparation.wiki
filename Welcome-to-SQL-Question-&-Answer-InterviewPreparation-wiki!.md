@@ -1,6 +1,7 @@
 Welcome to SQL DB Question & Answer InterviewPreparation wiki!
 
 **Q1. How to find nth highest salary?
+
 Below is the Employees table.
 
 ID | Name | Salary  
