@@ -56,7 +56,7 @@ SELECT * FROM Employees
 WHERE DATEDIFF(YEAR, HireDate, GETDATE()) BETWEEN 1 AND 12
 ORDER BY HireDate DESC;
 ```
-* GETDATE() - Function to get the todays date
+* **GETDATE()** - Function to get the todays date
 
 **Q3. Query to find rows that contains only numeric data**
 
@@ -71,4 +71,6 @@ ID | Value
 ```
 SELECT * FROM TestTable  WHERE ISNUMERIC(Value) = 1;
 ```
-* ISNUMERIC() - Is a Function, `returns 1` when the input expression returns to valid numeric data type else `returns 0`.
+* **ISNUMERIC()** - Is a Function, `returns 1` when the input expression returns to valid numeric data type else `returns 0`.
+
+**Q4. **
