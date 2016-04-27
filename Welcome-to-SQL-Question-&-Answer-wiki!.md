@@ -172,3 +172,22 @@ JOIN Genders ON Employees.GenderID = Genders.GenderID
 GROUP BY DepartmentName, Gender
 ORDER BY DepartmentName, Gender
 ```
+
+**Q7. List different types of Joins available**
+* Inner Join, Left Join, Right Join, Full Join & Cross Join
+
+**Q8. Tell me the purpose of Right Join**
+* Right Join returns all rows from right table irrespective of whether a match exist in left table or not.
+Example: Retrieve all the Department & EmployeeName irrespective of whether a Department has Employee or not.
+
+```
+SELECT Department, EmployeeName
+FROM Employees
+RIGHT JOIN Departments ON Employees.DepartmentID = Departments.DepartmentID
+```
+**Q8. With Same example any other purpose of Right Join**
+* Can be used to display Department & Total Employee count 
+
+```
+
+```
