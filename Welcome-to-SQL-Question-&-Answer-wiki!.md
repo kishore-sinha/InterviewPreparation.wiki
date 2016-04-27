@@ -99,7 +99,7 @@ GROUP BY DepartmentName
 ORDER BY COUNT(*) DESC
 ``` 
 
-**Q5. Difference between Inner Join & Left Join**
+**Q5. Difference between Inner Join & Left Join & Right Join**
 * **Inner Join OR Join** - Given Matching rows only. Non-Matched rows will be eliminated.
 ```
 SELECT EmployeeName, DepartmentName
@@ -127,3 +127,33 @@ ON Departments.DepartmentID = Employees.DepartmentID
 
 ** Note: Again Record for Julie will not come and all rows from Department will come. For Admin, Employee column will be NULL.
 ```
+* **Full Join** - Will give all rows from Right & Left table including Matching & non-matching rows.
+```
+SELECT EmployeeName, DepartmentName
+FROM Employees
+Full JOIN Departments
+ON Departments.DepartmentID = Employees.DepartmentID
+```
+* Inner Join & Join, both are same.
+
+**Q6. How to join 3 tables**
+
+GenderID | Gender
+--- | ----
+1 | Male 
+2 | Female 
+
+DepartmentID | DepartmentName
+--- | ----
+1 | IT 
+2 | HR 
+3 | Payroll 
+
+ID | EmployeeName | DepartmentID | GenderID
+--- | ---- | ----- | ----
+1 | Ben | 1 | 1 
+2 | Mark | 1 | 2
+3 | John | 2 | 1 
+4 | Paul | 3 | 2 
+5 | Julie | 3 | 1 
+
