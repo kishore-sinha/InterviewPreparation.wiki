@@ -163,3 +163,12 @@ FROM Employees
 JOIN Departments ON Employees.DepartmentID = Departments.DepartmentID
 JOIN Genders ON Employees.GenderID = Genders.GenderID
 ```
+* To know, how many Male/Female employees are there in each Department.
+```
+SELECT DepartmentName, Gender, COUNT(*) AS TotalEmployees
+FROM Employees
+JOIN Departments ON Employees.DepartmentID = Departments.DepartmentID
+JOIN Genders ON Employees.GenderID = Genders.GenderID
+GROUP BY DepartmentName, Gender
+ORDER BY DepartmentName, Gender
+```
