@@ -200,4 +200,8 @@ ORDER BY TotalEmployee
 
 **Q10. Can we join two tables without primary foreign key relation**
 * Yes, We can join two tables without primary foreign key relation as long as column values involve in the join can be converted to one type.
+* Even if data type is different of that joining column, as long as column value can be converted to one type.
 
+**Q11. If primary foreign key relation is not mandatory for 2 tables to be joined then what is the use of these keys?**
+* **Primary Keys** enforces the uniqueness of values over one or more columns. In the Department table if DepartmentID column is not Primary key column, 2 or more department may end up having same DepartmentID. In such case it will be impossible to distinguished based on DepartmentID column value
+* **Foreign Key** enforces `Referential Integrity`. Without foreign key constraint on DepartmentID column in Employee table. It is possible to insert Employee record with the value DepartmentID column that does not exist in Departments table.Due to this, Employee table record  may have orphan row where Referential Integrity is lost.
