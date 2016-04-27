@@ -1,1 +1,1 @@
-Welcome to SQL Question & Answer InterviewPreparation wiki!
+Welcome to the InterviewPreparation wiki!
