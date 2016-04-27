@@ -154,6 +154,12 @@ ID | EmployeeName | DepartmentID | GenderID
 1 | Ben | 1 | 1 
 2 | Mark | 1 | 2
 3 | John | 2 | 1 
-4 | Paul | 3 | 2 
+4 | Paul | 2 | 2 
 5 | Julie | 3 | 1 
 
+```
+SELECT EmployeeName, DepartmentName, Gender
+FROM Employees
+JOIN Departments ON Employees.DepartmentID = Departments.DepartmentID
+JOIN Genders ON Employees.GenderID = Genders.GenderID
+```
