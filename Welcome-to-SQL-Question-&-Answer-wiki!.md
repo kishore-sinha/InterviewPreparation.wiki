@@ -1,6 +1,6 @@
 Welcome to **SQL DB Question & Answer** InterviewPreparation wiki!
 
-**Q1. How to find nth highest salary?**
+**Q1. Query to find nth highest salary**
 
 Below is the Employees table.
 
@@ -27,5 +27,17 @@ SELECT TOP 1 Salary from
 ORDER BY Salary;
 ```
 
-**Q2.**
+**Q2. Query to find the Employee hired in last n Days/Months/Years**
 
+ID | Name | Salary | HireDate  
+--- | ---- | ----- | -------- 
+1 | Ben | 6000 | 4/10/2016 
+2 | Mark | 8000 | 3/14/2016 
+3 | John | 4000 | 4/21/2016
+4 | Paul | 7000 | 1/12/2016 
+
+```
+SELECT * FROM Employees 
+WHERE DATEDIFF(MONTH, HireDate, GETDATE()) BETWEEN 1 AND 3
+ORDER BY HireDate DESC
+```
