@@ -185,9 +185,19 @@ SELECT Department, EmployeeName
 FROM Employees
 RIGHT JOIN Departments ON Employees.DepartmentID = Departments.DepartmentID
 ```
-**Q8. With Same example any other purpose of Right Join**
+**Q9. With Same example any other purpose of Right Join**
 * Can be used to display Department & Total Employee count 
 
 ```
+SELECT Department, COUNT(Employees.DepartmentID) AS TotalEmployee
+FROM Employees
+RIGHT JOIN Departments ON Employees.DepartmentID = Departments.DepartmentID
+GROUP BY DepartmentName
+ORDER BY TotalEmployee
 
+* Note : Should not use COUNT(*), it will return wrong result
 ```
+
+**Q10. Can we join two tables without primary foreign key relation**
+* Yes, We can join two tables without primary foreign key relation as long as column values involve in the join can be converted to one type.
+
