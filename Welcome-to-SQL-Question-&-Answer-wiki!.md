@@ -36,24 +36,39 @@ ID | Name | Salary | HireDate
 3 | John | 4000 | 4/21/2016
 4 | Paul | 7000 | 1/12/2016 
 
-To Find Employee hired in last 3 Months.
+To Find Employee hired in `last 3 Months`.
 ```
 SELECT * FROM Employees 
 WHERE DATEDIFF(MONTH, HireDate, GETDATE()) BETWEEN 1 AND 3
-ORDER BY HireDate DESC
+ORDER BY HireDate DESC;
 ```
 
-To Find Employee hired in last 30 Days.
+To Find Employee hired in `last 30 Days`.
 ```
 SELECT * FROM Employees 
 WHERE DATEDIFF(DAY, HireDate, GETDATE()) BETWEEN 1 AND 1
-ORDER BY HireDate DESC
+ORDER BY HireDate DESC;
 ```
 
-To Find Employee hired in last 1 Year.
+To Find Employee hired in `last 1 Year`.
 ```
 SELECT * FROM Employees 
 WHERE DATEDIFF(YEAR, HireDate, GETDATE()) BETWEEN 1 AND 12
-ORDER BY HireDate DESC
+ORDER BY HireDate DESC;
 ```
 * GETDATE() - Function to get the todays date
+
+**Q3. Query to find rows that contains only numeric data**
+
+ID | Value 
+--- | ----
+1 | 123 
+2 | ABC 
+3 | XYZ 
+4 | 678 
+5 | SRT 
+
+```
+SELECT * FROM TestTable  WHERE ISNUMERIC(Value) = 1;
+```
+* ISNUMERIC() - Is a Function, `returns 1` when the input expression returns to valid numeric data type else `returns 0`.
