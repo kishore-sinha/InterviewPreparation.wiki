@@ -36,8 +36,24 @@ ID | Name | Salary | HireDate
 3 | John | 4000 | 4/21/2016
 4 | Paul | 7000 | 1/12/2016 
 
+To Find Employee hired in last 3 Months.
 ```
 SELECT * FROM Employees 
 WHERE DATEDIFF(MONTH, HireDate, GETDATE()) BETWEEN 1 AND 3
 ORDER BY HireDate DESC
 ```
+
+To Find Employee hired in last 30 Days.
+```
+SELECT * FROM Employees 
+WHERE DATEDIFF(DAY, HireDate, GETDATE()) BETWEEN 1 AND 1
+ORDER BY HireDate DESC
+```
+
+To Find Employee hired in last 1 Year.
+```
+SELECT * FROM Employees 
+WHERE DATEDIFF(YEAR, HireDate, GETDATE()) BETWEEN 1 AND 12
+ORDER BY HireDate DESC
+```
+* GETDATE() - Function to get the todays date
