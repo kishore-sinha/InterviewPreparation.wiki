@@ -96,3 +96,7 @@ ON Employees.DepartmentID = Departments.DepartmentID
 GROUP BY DepartmentName
 ORDER BY COUNT(*) DESC
 ``` 
+
+**Q5. Difference between Inner Join & Left Join**
+* **Inner Join OR Join** - Given Matching rows only. Non-Matched rows will be eliminated.
+* **Left Join OR Left Outer Join** - Will give all rows from left table including non-matching rows.
