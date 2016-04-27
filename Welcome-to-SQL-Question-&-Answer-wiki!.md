@@ -73,4 +73,26 @@ SELECT * FROM TestTable  WHERE ISNUMERIC(Value) = 1;
 ```
 * **ISNUMERIC()** - Is a Function, `returns 1` when the input expression returns to valid numeric data type else `returns 0`.
 
-**Q4. **
+**Q4. Query to find Department with highest number of Employees**
+
+DepartmentID | DepartmentName
+--- | ----
+1 | IT 
+2 | HR 
+3 | Payroll 
+
+ID | Name | DepartmentID  
+--- | ---- | ----- 
+1 | Ben | 1 
+2 | Mark | 1 
+3 | John | 2 
+4 | Paul | 3
+
+```
+SELECT TOP 1 DepartmentName
+FROM Employees
+JOIN Departments
+ON Employees.DepartmentID = Departments.DepartmentID
+GROUP BY DepartmentName
+ORDER BY COUNT(*) DESC
+``` 
