@@ -11,16 +11,16 @@ ID | Name | Salary
 3 | John | 4000 
 4 | Paul | 7000 
 
-To Find `Highest` Salary, use `Max()` function on salary column
+* To Find `Highest` Salary, use `Max()` function on salary column
 ```
 SELECT MAX(Salary) from Employees;
 ```
 
-To Find `2nd Highest` Salary, use `Max()` function on salary column
+* To Find `2nd Highest` Salary, use `Max()` function on salary column
 ```
 SELECT MAX(Salary) from Employees WHERE Salary < (SELECT MAX(Salary) from Employees);
 ```
-To Find `3rd Highest` Salary, use `Max()` function on salary column
+* To Find `3rd Highest` Salary, use `Max()` function on salary column
 ```
 SELECT TOP 1 Salary from 
 (SELECT DISTINCT TOP 3 Salary FROM Employees ORDER BY Salary DESC) RESULT
@@ -36,21 +36,21 @@ ID | Name | Salary | HireDate
 3 | John | 4000 | 4/21/2016
 4 | Paul | 7000 | 1/12/2016 
 
-To Find Employee hired in `last 3 Months`.
+* To Find Employee hired in `last 3 Months`.
 ```
 SELECT * FROM Employees 
 WHERE DATEDIFF(MONTH, HireDate, GETDATE()) BETWEEN 1 AND 3
 ORDER BY HireDate DESC;
 ```
 
-To Find Employee hired in `last 30 Days`.
+* To Find Employee hired in `last 30 Days`.
 ```
 SELECT * FROM Employees 
 WHERE DATEDIFF(DAY, HireDate, GETDATE()) BETWEEN 1 AND 1
 ORDER BY HireDate DESC;
 ```
 
-To Find Employee hired in `last 1 Year`.
+* To Find Employee hired in `last 1 Year`.
 ```
 SELECT * FROM Employees 
 WHERE DATEDIFF(YEAR, HireDate, GETDATE()) BETWEEN 1 AND 12
@@ -80,13 +80,15 @@ DepartmentID | DepartmentName
 1 | IT 
 2 | HR 
 3 | Payroll 
+4 | Admin 
 
-ID | Name | DepartmentID  
+ID | EmployeeName | DepartmentID  
 --- | ---- | ----- 
 1 | Ben | 1 
 2 | Mark | 1 
 3 | John | 2 
 4 | Paul | 3
+5 | Julie | NULL 
 
 ```
 SELECT TOP 1 DepartmentName
@@ -99,4 +101,29 @@ ORDER BY COUNT(*) DESC
 
 **Q5. Difference between Inner Join & Left Join**
 * **Inner Join OR Join** - Given Matching rows only. Non-Matched rows will be eliminated.
-* **Left Join OR Left Outer Join** - Will give all rows from left table including non-matching rows.
+```
+SELECT EmployeeName, DepartmentName
+FROM Employees
+INNER JOIN Departments
+ON Departments.DepartmentID = Employees.DepartmentID
+
+** Note: This query will give only 4 rows. Record for Julie will not come, bcz Julie does not have any department assigned to it. Hence its non-matching rows.
+```
+* **Left Join OR Left Outer Join** - Will give all rows from Left table including non-matching rows.
+```
+SELECT EmployeeName, DepartmentName
+FROM Employees
+LEFT JOIN Departments
+ON Departments.DepartmentID = Employees.DepartmentID
+
+** Note: This query will give all 5 rows from left table including Record of Julie.
+```
+* **Right Join OR Right Outer Join** - Will give all rows from Right table including non-matching rows.
+```
+SELECT EmployeeName, DepartmentName
+FROM Employees
+RIGHT JOIN Departments
+ON Departments.DepartmentID = Employees.DepartmentID
+
+** Note: Again Record for Julie will not come and all rows from Department will come. For Admin, Employee column will be NULL.
+```
